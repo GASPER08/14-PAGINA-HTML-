@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semana 9: Arquitectura Cloud-Native</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .reactive-box {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            color: #f8fafc;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 6px solid #3b82f6;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+            margin: 15px 0;
+        }
+        .grid-pattern {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .pattern-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid #3b82f6;
+            transition: transform 0.2s ease;
+        }
+        .pattern-card:hover {
+            transform: translateY(-2px);
+        }
+        .example-box {
+            background-color: #f8fafc;
+            border-left: 4px solid #10b981;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 6px 6px 0;
+            font-size: 0.9rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .example-box strong {
+            color: #0f172a;
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+        }
+        .research-card {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .research-card h4 {
+            color: #1e3a8a;
+            margin-top: 0;
+            border-bottom: 2px solid #cbd5e1;
+            padding-bottom: 5px;
+        }
+        .category-block {
+            margin-bottom: 20px;
+        }
+        .concept-paragraph {
+            text-align: justify;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+            color: #334155;
+        }
+        .code-header {
+            background-color: #1e293b;
+            color: #94a3b8;
+            padding: 8px 15px;
+            font-size: 0.85rem;
+            border-radius: 6px 6px 0 0;
+            font-family: monospace;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #334155;
+            margin-top: 15px;
+        }
+        pre {
+            margin-top: 0 !important;
+            border-radius: 0 0 6px 6px !important;
+            background-color: #1e293b;
+            color: #e2e8f0;
+            padding: 15px;
+            overflow-x: auto;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9rem;
+        }
+
+        /* HIGHEST CONTRAST LABORATORY STYLES */
+        .challenge-box-clear {
+            background: #ffffff;
+            color: #1e293b;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+        .criteria-list-clear {
+            list-style: none;
+            padding-left: 0;
+            margin: 15px 0 0 0;
+        }
+        .criteria-list-clear li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 0.95rem;
+            color: #334155;
+            line-height: 1.5;
+        }
+        .criteria-list-clear li i {
+            color: #a855f7; /* Púrpura de las capturas originales */
+            margin-top: 4px;
+        }
+
+        .meta-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            margin-top: 15px;
+        }
+        .meta-table th, .meta-table td {
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            font-size: 0.9rem;
+        }
+        .meta-table th {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            font-weight: 700;
+        }
+
+        /* SESSION END SLIDE CARD */
+        .session-end-slide {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 80px 40px;
+            margin-top: 50px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            border-top: 6px solid;
+            border-image: linear-gradient(to right, #3b82f6, #10b981, #6366f1) 1;
+            text-align: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .slide-main-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 0 0 30px 0;
+            letter-spacing: -1px;
+        }
+        .slide-quote {
+            font-size: 1.3rem;
+            color: #6366f1; /* Ajustado al color de la cita original */
+            font-weight: 500;
+            max-width: 800px;
+            margin: 0 auto 50px auto;
+            line-height: 1.5;
+        }
+        .slide-institution {
+            font-size: 0.95rem;
+            color: #94a3b8;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <h1>Manual Técnico <span>|</span> IST Yavirac</h1>
+        <a href="../index.html" class="nav-back-btn">← Volver al Inicio</a>
+    </nav>
+
+    <div class="main-container">
+        
+        <header class="semana-header">
+            <h2>Arquitectura Cloud-Native</h2>
+            <p>Diseñando para la Elasticidad, Resiliencia y Alta Disponibilidad Global</p>
+            <small style="color: #64748b; font-weight: 500;">Semana 9 | Arquitectura de Software | IST Yavirac</small>
+        </header>
+
+        <!-- INTRODUCCIÓN A CLOUD-NATIVE CON CONTENIDO EXPANDIDO -->
+        <section class="card">
+            <div class="reactive-box">
+                <h3 style="color: #38bdf8; margin-top: 0;"><i class="fas fa-cloud"></i> ¿Qué significa ser "Nativo de la Nube"?</h3>
+                <p style="margin-bottom: 15px; font-size: 0.98rem; text-align: justify; line-height: 1.6;">
+                    Ser nativo de la nube (Cloud-Native) no se reduce simplemente a tomar un sistema de software monolítico tradicional y migrarlo sin cambios para ejecutarlo en una máquina virtual de AWS o Azure, lo cual se clasifica estrictamente como una estrategia heredada u hospedada en la nube (*Cloud-Hosted*). El verdadero enfoque nativo exige un paradigma de diseño dedicado donde las aplicaciones se conciben, estructuran y codifican desde el primer día para explotar activamente todas las ventajas dinámicas del modelo de computación en la nube.
+                </p>
+                <p style="margin-bottom: 0; font-size: 0.98rem; text-align: justify; line-height: 1.6;">
+                    De acuerdo con la Cloud Native Computing Foundation (CNCF), estas tecnologías empoderan a las organizaciones para construir y ejecutar aplicaciones altamente escalables en entornos modernos y dinámicos, incluyendo nubes públicas, privadas e híbridas. Esto asegura ventajas estratégicas críticas como el escalado automático bajo demanda de tráfico, tolerancia implícita a fallos de infraestructura a gran escala e implementaciones continuas sin interrupciones operativas para el usuario.
+                </p>
+            </div>
+
+            <div class="research-card" style="margin-top: 20px; border-left: 4px solid #3b82f6;">
+                <h4><i class="fas fa-th-large"></i> Los Cuatro Pilares Cloud-Native</h4>
+                
+                <div class="category-block">
+                    <h5 style="color: #0f172a; margin-bottom: 5px; font-size: 1.05rem;">1. Contenedores (Aislamiento Estándar)</h5>
+                    <p class="concept-paragraph">
+                        Los contenedores representan la unidad fundamental de empaquetado tecnológico en la arquitectura moderna, ofreciendo un aislamiento estándar, consistente y sumamente ligero a través de herramientas automatizadas como Docker. Al encapsular la aplicación completa junto con sus dependencias binarias, variables de entorno y archivos de configuración esenciales, se erradica el clásico conflicto de compatibilidad en entornos heterogéneos.
+                    </p>
+                    <p class="concept-paragraph">
+                        Este pilar garantiza de manera predictiva que el artefacto de software se comporte e interactúe de forma exactamente idéntica en la máquina local de desarrollo, en los servidores de pruebas de control de calidad y en los clústeres elásticos de producción distribuida, acelerando radicalmente la velocidad de entrega.
+                    </p>
+                </div>
+
+                <div class="category-block">
+                    <h5 style="color: #0f172a; margin-bottom: 5px; font-size: 1.05rem;">2. Microservicios (Componentes Autónomos)</h5>
+                    <p class="concept-paragraph">
+                        La arquitectura de microservicios descompone un ecosistema complejo en un conjunto de componentes de software autónomos, independientes y débilmente acoplados. Cada microservicio se especializa rigurosamente en resolver una única capacidad o límite del dominio del negocio, administrando sus propios almacenes de datos y comunicándose con otros servicios mediante APIs estándar o colas de mensajería asíncronas.
+                    </p>
+                    <p class="concept-paragraph">
+                        Esta división estratégica no solo agiliza los ciclos de despliegue y desarrollo modular por equipos, sino que minimiza de forma drástica el radio de impacto ante fallos técnicos, permitiendo que la caída imprevista de un componente secundario no interfiera ni colapse el resto de las operaciones críticas del sistema global.
+                    </p>
+                </div>
+
+                <div class="category-block">
+                    <h5 style="color: #0f172a; margin-bottom: 5px; font-size: 1.05rem;">3. CI/CD Automatizado (Entrega Continua)</h5>
+                    <p class="concept-paragraph">
+                        La automatización total mediante pipelines de Integración Continuas y Entrega Continua (CI/CD) elimina de raíz las intervenciones manuales y los riesgos inherentes al factor humano en los procesos de despliegue. Desde el momento en que un desarrollador realiza un envío de código al repositorio, el ciclo automatizado compila el software, ejecuta suites exhaustivas de pruebas unitarias y empaqueta la solución de forma transparente.
+                    </p>
+                    <p class="concept-paragraph">
+                        Este pilar otorga a las empresas la flexibilidad técnica y de negocio requerida para liberar nuevas funcionalidades, parches de seguridad y optimizaciones de rendimiento directo a producción múltiples veces al día, mitigando los riesgos operativos a través de liberaciones seguras y progresivas.
+                    </p>
+                </div>
+
+                <div class="category-block">
+                    <h5 style="color: #0f172a; margin-bottom: 5px; font-size: 1.05rem;">4. DevOps y Herramientas Declarativas</h5>
+                    <p class="concept-paragraph">
+                        DevOps unifica de forma cultural y tecnológica las responsabilidades tradicionales de los ingenieros de desarrollo de software y los especialistas de operaciones de infraestructura. Este pilar se materializa mediante el uso exhaustivo de herramientas de configuración declarativas, donde se describe de manera explícita y formal el estado deseado en el que debe operar el sistema completo.
+                    </p>
+                    <p class="concept-paragraph">
+                        Bajo este enfoque, la infraestructura se gestiona utilizando los mismos estándares de calidad que el código de la aplicación (Infraestructura como Código), facilitando la replicación exacta de arquitecturas de red, políticas de seguridad y aprovisionamiento de servidores en milisegundos mediante la ejecución de scripts automatizados.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 1: DOS EJEMPLOS DETALLADOS POR TEMA -->
+        <section class="card">
+            <div class="card-title">1. Patrones de Resiliencia Distribuidos y Buenas Prácticas</div>
+            <p style="text-align: justify; margin-bottom: 20px;">
+                Asumiendo el principio fundamental de que en los ecosistemas distribuidos en la nube todo va a fallar en algún momento, se vuelve crítico implementar patrones lógicos de protección sistémica:
+            </p>
+            
+            <div class="grid-pattern">
+                <!-- TEMÁTICA: CIRCUIT BREAKER -->
+                <div class="pattern-card">
+                    <h3 style="color: #1e3a8a;"><i class="fas fa-bolt"></i> El Patrón Circuit Breaker (Disyuntor)</h3>
+                    <p style="text-align: justify; font-size: 0.9rem; margin: 10px 0;">
+                        Evita que los fallos crónicos de un servicio remoto de terceros o interno saturen en cascada a todo el ecosistema de la aplicación, controlando tres estados clave: *Closed* (Cerrado), *Open* (Abierto) y *Half-Open* (Semi-Abierto).
+                    </p>
+                    
+                    <div class="example-box">
+                        <strong>Ejemplo 1: Fallo en Pasarela de Pagos (Estado Abierto)</strong>
+                        Si la API externa de cobros del instituto experimenta un retraso severo y falla consecutivamente en 10 peticiones, el Circuit Breaker se abre inmediatamente interrumpiendo el flujo. En vez de colgar las peticiones de los alumnos, devuelve un fallo rápido instantáneo o procesa una data alternativa segura en caché (*Fallback*).
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Ejemplo 2: Recuperación Gradual (Estado Semi-Abierto)</strong>
+                        Transcurridos 60 segundos con el circuito abierto, el patrón muta autónomamente a un estado semi-abierto, permitiendo el paso de una cantidad mínima de tráfico controlado de prueba. Si estas solicitudes de prueba se procesan con éxito, el disyuntor se cierra reestableciendo el flujo normal del sistema.
+                    </div>
+                </div>
+
+                <!-- TEMÁTICA: 12-FACTOR APPS -->
+                <div class="pattern-card">
+                    <h3 style="color: #1e3a8a;"><i class="fas fa-list-ol"></i> Metodología de los 12-Factor Apps</h3>
+                    <p style="text-align: justify; font-size: 0.9rem; margin: 10px 0;">
+                        Un manifiesto técnico y estándar de oro compuesto por buenas prácticas críticas para asegurar la portabilidad, limpieza y diseño nativo de aplicaciones modernas en la nube.
+                    </p>
+                    
+                    <div class="example-box">
+                        <strong>Ejemplo 1: Factor III (Configuraciones Estrictas)</strong>
+                        Se prohíbe escribir cadenas de conexión de base de datos o tokens de APIs directamente en el código fuente de la aplicación. En su lugar, el sistema lee las llaves dinámicamente desde variables de entorno externas inyectadas de forma segura en producción por el orquestador.
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Ejemplo 2: Factor VI y XI (Procesos Stateless y Logs)</strong>
+                        La aplicación se diseña totalmente sin estado (*Stateless*), por lo que si requiere persistencia hace uso de servicios externos. Además, trata los registros de eventos de auditoría como flujos continuos (*Logs*), enviándolos directo a la salida estándar en vez de intentar guardarlos en archivos locales dentro del disco del contenedor.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: SIMULACIÓN DE CIRCUIT BREAKER EN CÓDIGO -->
+        <section class="card">
+            <div class="card-title">2. Aplicación en Acción: Simulación del Patrón Circuit Breaker</div>
+            <p style="text-align: justify; margin-bottom: 15px;">
+                El siguiente script en Python demuestra de forma práctica el comportamiento de un disyuntor lógico protegiendo el sistema de inscripción ante caídas de red o indisponibilidad en el microservicio remoto:
+            </p>
+
+            <div class="code-header"><span>Patrón de Resiliencia: Circuit Breaker</span><span>Python 3.x</span></div>
+<pre><code>import time
+
+class CircuitBreakerSimulador:
+    def __init__(self, limite_fallos=3, tiempo_enfriamiento=5):
+        self.limite_fallos = limite_fallos
+        self.tiempo_enfriamiento = tiempo_enfriamiento
+        self.estado = "CLOSED" # CLOSED, OPEN, HALF-OPEN
+        self.conteo_fallos = 0
+        self.tiempo_ultimo_fallo = None
+
+    def ejecutar_peticion(self, funcion_api_remota, *args, **kwargs):
+        if self.estado == "OPEN":
+            if time.time() - self.tiempo_ultimo_fallo > self.tiempo_enfriamiento:
+                self.estado = "HALF-OPEN"
+                print("\n[CIRCUIT BREAKER]: Transicionando a HALF-OPEN. Probando salud del servicio...")
+            else:
+                return "[FALLBACK]: Circuito Abierto. Retornando datos alternativos de la Caché Local."
+
+        try:
+            resultado = funcion_api_remota(*args, **kwargs)
+            if self.estado == "HALF-OPEN":
+                print("[CIRCUIT BREAKER]: ¡Prueba exitosa! El servicio se recuperó. Estado: CLOSED.")
+                self.estado = "CLOSED"
+                self.conteo_fallos = 0
+            return f"[EXITO]: {resultado}"
+        except Exception as e:
+            self.conteo_fallos += 1
+            self.tiempo_ultimo_fallo = time.time()
+            print(f"[AVISO]: Petición fallida ({self.conteo_fallos}/{self.limite_fallos}). Motivo: {e}")
+
+            if self.conteo_fallos >= self.limite_fallos or self.estado == "HALF-OPEN":
+                self.estado = "OPEN"
+                print("[CIRCUIT BREAKER]: ¡Alerta! Límite alcanzado. Estado cambiado a OPEN (Flujo bloqueado).")
+            
+            return "[FALLBACK]: Error interceptado de forma segura. Retornando respuesta Mock."
+
+# --- Simulación de Servicios Upstream ---
+def api_matriculas_inestable():
+    raise ConnectionError("Tiempo de espera agotado (Timeout) en el servidor de base de datos.")
+
+if __name__ == "__main__":
+    print("[SISTEMA]: Inicializando cliente con protección de tolerancia a fallos...")
+    disyuntor = CircuitBreakerSimulador()
+
+    for i in range(4):
+        print(f"\n-> Ejecutando Intento #{i+1}:")
+        respuesta = disyuntor.ejecutar_peticion(api_matriculas_inestable)
+        print(f"Respuesta recibida: {respuesta}")
+</code></pre>
+
+            <div class="console-title"><i class="fas fa-terminal"></i> Salida en Consola del Monitor de Resiliencia</div>
+            <div class="console-box">
+                [SISTEMA]: Inicializando cliente con protección de tolerancia a fallos...<br>
+                <br>
+                -> Ejecutando Intento #1:<br>
+                [AVISO]: Petición fallida (1/3). Motivo: Tiempo de espera agotado (Timeout) en el servidor de base de datos.<br>
+                Respuesta recibida: [FALLBACK]: Error interceptado de forma segura. Retornando respuesta Mock.<br>
+                <br>
+                -> Ejecutando Intento #2:<br>
+                [AVISO]: Petición fallida (2/3). Motivo: Tiempo de espera agotado (Timeout) en el servidor de base de datos.<br>
+                Respuesta recibida: [FALLBACK]: Error interceptado de forma segura. Retornando respuesta Mock.<br>
+                <br>
+                -> Ejecutando Intento #3:<br>
+                [AVISO]: Petición fallida (3/3). Motivo: Tiempo de espera agotado (Timeout) en el servidor de base de datos.<br>
+                [CIRCUIT BREAKER]: ¡Alerta! Límite alcanzado. Estado cambiado a OPEN (Flujo bloqueado).<br>
+                Respuesta recibida: [FALLBACK]: Error interceptado de forma segura. Retornando respuesta Mock.<br>
+                <br>
+                -> Ejecutando Intento #4:<br>
+                Respuesta recibida: [FALLBACK]: Circuito Abierto. Retornando datos alternativos de la Caché Local.
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: TABLA DE EFICIENCIA OPERATIVA -->
+        <section class="card">
+            <div class="card-title">3. Eficiencia: Contenedores vs. Máquinas Virtuales</div>
+            <p style="margin-bottom: 20px; text-align: justify;">
+                Comparativa analítica y detallada de la asignación y aprovechamiento de recursos a nivel de infraestructura para el despliegue de software empresarial[cite: 1]:
+            </p>
+
+            <table class="meta-table">
+                <thead>
+                    <tr>
+                        <th>Característica</th>
+                        <th style="color: #3b82f6;">Máquinas Virtuales (VMs)</th>
+                        <th style="color: #10b981;">Contenedores (Docker)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Aislamiento</strong></td>
+                        <td>A nivel de Hardware mediante capas de Hipervisor[cite: 1].</td>
+                        <td>A nivel de Sistema Operativo con Kernel compartido[cite: 1].</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Peso en Disco</strong></td>
+                        <td>Gigabytes (Incluye de forma obligatoria el SO Invitado completo)[cite: 1].</td>
+                        <td>Megabytes (Contiene estrictamente la app y sus librerías)[cite: 1].</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tiempo de Arranque</strong></td>
+                        <td>Minutos (Requiere iniciar todo el sistema operativo base)[cite: 1].</td>
+                        <td>Milisegundos / Segundos (Inicia como un proceso nativo aislado)[cite: 1].</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Eficiencia de Recursos</strong></td>
+                        <td>Baja (Reserva y congela recursos fijos de hardware desde el inicio)[cite: 1].</td>
+                        <td>Alta (Uso puramente elástico y dinámico de CPU/RAM)[cite: 1].</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- SECCIÓN 4: LABORATORIO INTEGRAL Y CRITERIOS DE VALIDACIÓN TÉCNICA ORIGINALES -->
+        <section class="card">
+            <div class="card-title">4. Laboratorio Práctico: Orquestación y Dockerización de Microservicios</div>
+            <p style="text-align: justify; margin-bottom: 20px;">
+                Identificación y aplicación práctica de las herramientas e instrucciones de automatización para desplegar cargas académicas nativas en entornos de nube elásticos:
+            </p>
+
+            <div class="grid-2">
+                <!-- Tarjeta de Kubernetes -->
+                <div class="challenge-box-clear" style="border-left: 4px solid #6366f1;">
+                    <h4 style="color: #0f172a; font-size: 1.1rem; margin-top: 0; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px;">
+                        <i class="fas fa-dharmachakra"></i> Orquestación con Kubernetes (K8s)
+                    </h4>
+                    <p style="text-align: justify; font-size: 0.95rem; line-height: 1.5; color: #334155; margin-bottom: 0;">
+                        Gestionar manualmente cientos de contenedores Docker individuales es inviable en producción. K8s automatiza el ciclo de vida completo mediante capacidades de <strong>Self-Healing</strong> (auto-recuperación de contenedores caídos), <strong>Horizontal Scaling</strong> (escalado dinámico según tráfico) y <strong>Service Discovery</strong> nativo.
+                    </p>
+                </div>
+
+                <!-- INTEGRACIÓN EXACTA DE LA DIAPOSITIVA: CRITERIOS DE VALIDACIÓN TÉCNICA -->
+                <div class="challenge-box-clear" style="border-left: 4px solid #a855f7;">
+                    <h4 style="color: #1e3a8a; margin-top: 0; font-size: 1.1rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px;">
+                        <i class="fas fa-tasks"></i> Criterios de Validación Técnica
+                    </h4>
+                    <ul class="criteria-list-clear">
+                        <li>
+                            <i class="fas fa-check-circle"></i> 
+                            <span><strong>Inmutabilidad:</strong> La imagen creada debe poder ejecutarse idénticamente tanto de forma local como simulando la nube[cite: 1].</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i> 
+                            <span><strong>Optimización de Peso:</strong> Uso correcto de imágenes base ligeras (<code>-slim</code> o <code>alpine</code>) para reducir la superficie de ataque y tiempos de red[cite: 1].</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i> 
+                            <span><strong>Seguridad Básica:</strong> Configuración del contenedor para que se ejecute bajo un usuario sin privilegios (<code>*Non-root user*</code>)[cite: 1].</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ESTRUCTURA DEL ARCHIVO DOCKERFILE REQUERIDO -->
+            <div style="margin-top: 20px;">
+                <div class="code-header"><span>Configuración Declarativa: Dockerfile</span><span>Producción Estonada</span></div>
+<pre><code># Etapa base para configurar el entorno de ejecución ligero
+FROM python:3.11-slim
+
+# Definir variables de entorno de control para Python
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+# Configurar directorio de trabajo dentro del contenedor
+WORKDIR /app
+
+# Copiar manifiesto de dependencias instalables
+COPY requirements.txt .
+
+# Instalar librerías del core de la API sin generar archivos temporales en caché
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copiar todo el código fuente nativo de la API de Matrículas
+COPY . .
+
+# Exponer el puerto de red mapeado para la API de producción
+EXPOSE 8000
+
+# Comando ejecutor para levantar el servidor ASGI Uvicorn
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]</code></pre>
+            </div>
+        </section>
+
+        <!-- DIAPOSITIVA EXACTA RECONSTRUIDA: "FIN DE LA SESIÓN" -->
+        <section class="session-end-slide">
+            <h2 class="slide-main-title">Fin de la Sesión</h2>
+            <p class="slide-quote">
+                "En la nube, el hardware se vuelve software; controlemos la infraestructura desde el propio diseño de la aplicación."
+            </p>
+            <div class="slide-institution">
+                IST Yavirac | Tecnología Superior en Desarrollo de Software
+            </div>
+        </section>
+
+        <!-- PAGINACIÓN -->
+        <div class="pagination-container" style="margin-top: 30px;">
+            <a href="semana8.html" class="page-btn">← Semana 8</a>
+            <a href="../index.html" class="page-btn">Volver al Inicio <i class="fas fa-home"></i></a>
+        </div>
+
+    </div> 
+</body>
+</html>
